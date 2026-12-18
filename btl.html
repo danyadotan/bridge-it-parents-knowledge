@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מיצוי זכויות מול ביטוח לאומי | Bridge-iT by Danya Dotan</title>
+<meta name="description" content="סקיל חינמי לכלל האוכלוסייה בישראל. מתחילים ממה שקרה, בודקים מקורות רשמיים ובוחרים צעד מעשי מול ביטוח לאומי.">
+<meta property="og:title" content="מה הצעד הבא שלי מול ביטוח לאומי?">
+<meta property="og:description" content="כלי חינמי לצ׳אט מאת דניה דותן. אפשר להתחיל גם בלי לדעת איזו קצבה לבקש.">
+<meta property="og:url" content="https://bridge-it-parents-knowledge.vercel.app/btl">
+<meta property="og:locale" content="he_IL">
+<link rel="canonical" href="https://bridge-it-parents-knowledge.vercel.app/btl">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fa;color:#102338;font:1.07rem/1.55 system-ui,Arial,sans-serif}
+main,header,footer{max-width:740px;margin:auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:24px;gap:12px}
+a{color:#095b67;text-underline-offset:4px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#102338;text-decoration:none;font-size:1.23rem}
+.mark{background:#f39dc2;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font:bold 28px/1 Arial}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.13;margin:16px 0;letter-spacing:-.035em}
+h2{font-size:1.23rem;margin:0 0 8px}
+p{margin:8px 0 14px}
+.panel{padding:clamp(16px,4vw,28px);background:white;border:1px solid #d5dfe8;border-radius:20px;margin:20px 0 16px;box-shadow:0 5px 22px #10233808}
+button,select,textarea{font:inherit;color:inherit}
+label{font-weight:700;display:block;margin:0 0 8px}
+button,select{border-radius:12px;padding:12px 14px;cursor:pointer;width:100%;border:1px solid #93a6b7;background:white}
+button{background:#102338;color:white;font-weight:700;margin:12px 0 0;border:0}
+button:hover{background:#24445e}
+button:disabled{opacity:.6;cursor:wait}
+select{font-size:1rem;text-overflow:ellipsis}
+small,.note,footer,header>a:last-child{font-size:.93rem;color:#41566b}
+.note{margin:12px 0 0}
+#status{color:#056451;font-weight:600}
+#status:empty{display:none}
+#manual{width:100%;font-size:1rem;min-height:150px}
+.actions{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:10px}
+details{border-top:1px solid #cbd8df;padding:13px 0}
+summary{font-weight:700;cursor:pointer}
+footer{padding-block:24px 40px;text-align:center}
+footer a{display:inline-block;margin:3px 5px}
+:focus-visible{outline:3px solid #ca397a;outline-offset:3px}
+[hidden]{display:none}
+@media(max-width:420px){main,header,footer{padding-inline:16px}header{padding-block:18px}header>a:last-child{font-size:.84rem}}
+</style></head>
+<body>
+<header><a href="https://www.dynamicbridge.io/" class="brand" dir="ltr"><span aria-hidden="true" class="mark">=</span>Bridge-iT</a><a href="/">לזכויות ילדים והורים</a></header>
+<main>
+<h1>מה הצעד הבא שלי מול ביטוח לאומי?</h1>
+<p>אפשר להתחיל ממה שקרה בחיים, גם אם אין לכם מושג איזו קצבה לבקש. הכלי מנחה את הצ׳אט לברר מסלולים אפשריים, לבדוק מקורות רשמיים ולעזור בניסוח פנייה.</p>
+<section class="panel" aria-label="העתקת הסקיל">
+<label for="situation">מאיפה מתחילים?</label>
+<select id="situation">
+<option value="">אכתוב במילים שלי בצ׳אט</option>
+<option>שינוי בריאותי פגע ביכולת לעבוד</option>
+<option>פגיעה בעבודה או בדרך אליה</option>
+<option>איבדתי עבודה או שההכנסה ירדה</option>
+<option>טיפול בקרוב משפחה או סיעוד</option>
+<option>קיבלתי החלטה או דחייה</option>
+<option>יש לי ועדה רפואית בקרוב</option>
+<option>חסרים מסמכים בתביעה</option>
+<option>לידה, הורות או ילד עם מוגבלות</option>
+<option>גיל פרישה וקצבת אזרח ותיק</option>
+<option>פטירה במשפחה ושאירים</option>
+<option>דמי ביטוח, חוב או תושבות</option>
+<option>מילואים או פגיעה בפעולת איבה</option>
+</select>
+<p id="preview" class="note">אחרי ההעתקה פתחו שיחה חדשה ב־ChatGPT, ב־Gemini או ב־Claude, הדביקו ושלחו. הפעילו חיפוש באינטרנט לבדיקת מידע עדכני.</p>
+<button id="copy" type="button" disabled>העתקת הסקיל לצ׳אט</button>
+<p id="status" role="status" aria-live="polite"></p>
+<textarea id="manual" readonly hidden aria-label="טקסט להעתקה ידנית" dir="auto"></textarea>
+<div class="actions"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">פתיחת ChatGPT ↗</a><a href="/skills/bridget-bituach-leumi/SKILL.md" download="SKILL.md" id="download">הורדת SKILL.md</a><a id="share" href="https://wa.me/?text=%D7%9B%D7%9C%D7%99%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%9C%D7%91%D7%99%D7%A8%D7%95%D7%A8%20%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA%20%D7%9E%D7%95%D7%9C%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%9C%D7%90%D7%95%D7%9E%D7%99.%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%94%D7%AA%D7%97%D7%99%D7%9C%20%D7%9E%D7%9E%D7%94%20%D7%A9%D7%A7%D7%A8%D7%94%2C%20%D7%92%D7%9D%20%D7%91%D7%9C%D7%99%20%D7%9C%D7%93%D7%A2%D7%AA%20%D7%90%D7%99%D7%96%D7%95%20%D7%A7%D7%A6%D7%91%D7%94%20%D7%9C%D7%91%D7%A7%D7%A9.%0ABridge-iT%20by%20Danya%20Dotan%0Ahttps%3A%2F%2Fbridge-it-parents-knowledge.vercel.app%2Fbtl" rel="noopener noreferrer" target="_blank">שיתוף הקישור בוואטסאפ ↗</a></div>
+<p class="note">אין צורך בהרשמה לאתר. הבחירה נשארת בדפדפן. כשתדביקו ותשלחו טקסט לצ׳אט, הוא יעובד לפי תנאי השירות שבחרתם. השמיטו פרטים מזהים ומסמכים רפואיים.</p>
+</section>
+<details><summary>איך זה עובד?</summary><p>סקיל הוא אוסף הנחיות לצ׳אט. בחירת נושא מוסיפה שאלת פתיחה לדוגמה. אפשר לערוך אותה בצ׳אט לפני השליחה. שמרו את התשובה ובקשו שורת המשך שתעזור לחזור אליה. באתר אין שמירה של התיק או הגשת תביעות.</p></details>
+<details><summary>קיבלתי מכתב עם מועד קרוב</summary><p>בדקו בהקדם מה כתוב בהחלטה לגבי מועד ואופן הגשת ההשגה. הם תלויים בסוג ההחלטה. אם יש ספק, בררו מיד בערוץ רשמי או עם איש מקצוע מתאים. אל תניחו שבירור עוצר את מניין הימים.</p></details>
+<details><summary>מקורות רשמיים ושירותים</summary><div class="actions"><a href="https://www.btl.gov.il/AllRights/Pages/default.aspx">מיצוי זכויות</a><a href="https://www.btl.gov.il/benefits/Pages/default.aspx">קצבאות והטבות</a><a href="https://www.btl.gov.il/Insurance/Pages/default.aspx">דמי ביטוח</a><a href="https://www.btl.gov.il/benefits/vaadotRefuiyot/Pages/default.aspx">ועדות רפואיות</a><a href="https://www.btl.gov.il/About/contact_us/Pages/default.aspx">יצירת קשר עם המוסד</a></div></details>
+<p class="note">כלי עצמאי וחינמי להכוונה כללית. ביטוח לאומי הוא הגוף המוסמך להכריע בזכאות. בדקו את המקורות המצורפים לפני פעולה. במידת הצורך פנו לייעוץ משפטי או רפואי פרטני.</p>
+</main>
+<footer dir="ltr"><strong>Bridge-iT by Danya Dotan</strong><br>
+<a href="mailto:danya@dynamicbridge.io">danya@dynamicbridge.io</a> · <a href="https://www.linkedin.com/in/danya-dotan/">LinkedIn</a> · <a href="https://www.dynamicbridge.io/">dynamicbridge.io</a></footer>
+<script>
+const questions = [
+  '',
+  'מאז ניתוח צמצמתי את שעות העבודה וההכנסה ירדה. מה כדאי לבדוק קודם מול ביטוח לאומי?',
+  'נפגעתי בדרך לעבודה. מה צריך לברר לפני שבוחרים מסלול תביעה?',
+  'העבודה שלי הסתיימה. מה חשוב לבדוק היום מול ביטוח לאומי ושירות התעסוקה?',
+  'אחד ההורים שלי זקוק לעזרה בפעולות יומיומיות. מה הצעד הראשון לבדיקת סיוע?',
+  'קיבלתי מכתב דחייה. איזה פרט בכותרת יעזור לזהות את מסלול ההשגה ואת המועד?',
+  'יש לי זימון לוועדה רפואית. איך להתכונן עם דוגמה אחת מהיום שלי?',
+  'הגשתי תביעה והתבקשתי להשלים מסמך. איך בודקים מה חסר ומוודאים שנקלט?',
+  'אני רוצה לברר זכויות עבור המשפחה שלי. עזרו לי לזהות את המסלול בשאלה אחת.',
+  'אני מתקרב לגיל פרישה. מה הצעד הראשון לבירור קצבת אזרח ותיק?',
+  'בעקבות פטירה במשפחה, מה אפשר לבדוק מול ביטוח לאומי לגבי שאירים?',
+  'קיבלתי הודעת חוב. איך אבדיל בין חוב בדמי ביטוח לדרישת החזר קצבה?',
+  'אני רוצה לברר זכויות בעקבות מילואים או פגיעה בפעולת איבה. עזרו לי לזהות את המסלול הרלוונטי.'
+];
+const topic = document.getElementById('situation');
+const preview = document.getElementById('preview');
+const copy = document.getElementById('copy');
+const statusLine = document.getElementById('status');
+const manual = document.getElementById('manual');
+const intro = preview.textContent;
+let instructions = '';
+function update(){
+  const question = questions[topic.selectedIndex];
+  preview.textContent = question ? 'שאלת פתיחה שתועתק עם ההנחיות — ' + question : intro;
+  statusLine.textContent = '';
+  manual.hidden = true;
+  manual.value = '';
+  copy.textContent = question ? 'העתקת הסקיל והשאלה' : 'העתקת הסקיל לצ׳אט';
+}
+topic.addEventListener('change',update);
+async function loadSkill(){
+  copy.disabled = true;
+  try {
+    const result = await fetch(document.getElementById('download').href,{cache:'no-store'});
+    if (!result.ok) throw Error();
+    const file = await result.text();
+    if (!file.startsWith('---\nname: bridget-bituach-leumi\n')) throw Error();
+    instructions = file.slice(file.indexOf('\n---\n')+5).trim();
+    update();
+  } catch {
+    statusLine.textContent = 'הטעינה נכשלה. אפשר לנסות שוב או להוריד את הקובץ.';
+    copy.textContent = 'ניסיון נוסף';
+  } finally {
+    copy.disabled = false;
+  }
+}
+copy.addEventListener('click',async()=>{
+  if (!instructions){ await loadSkill(); return; }
+  const question = questions[topic.selectedIndex];
+  const text = 'פעלו בשיחה הזו לפי ההנחיות הבאות.\n\n' + instructions + (question ? '\n\nהשאלה שלי\n'+question : '');
+  try {
+    await navigator.clipboard.writeText(text);
+    statusLine.textContent = 'הועתק. פתחו צ׳אט חדש, הדביקו ושלחו. הפעילו חיפוש באינטרנט כדי לבדוק את המקורות.';
+    manual.hidden = true;
+  } catch {
+    manual.hidden = false;
+    manual.value = text;
+    manual.focus();
+    manual.select();
+    statusLine.textContent = 'הטקסט מוכן. בחרו ״העתקה״ והדביקו בשיחה חדשה.';
+  }
+});
+loadSkill();
+</script></body></html>

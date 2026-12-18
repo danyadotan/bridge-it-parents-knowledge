@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/btl",
+      "destination": "/btl.html"
+    },
+    {
       "source": "/mcp",
       "destination": "/api/mcp"
     },
