@@ -15,6 +15,22 @@
     {
       "source": "/terms",
       "destination": "/terms.html"
+    },
+    {
+      "source": "/btl/mcp",
+      "destination": "/api/btl"
+    },
+    {
+      "source": "/btl/privacy",
+      "destination": "/btl-privacy.html"
+    },
+    {
+      "source": "/btl/terms",
+      "destination": "/btl-terms.html"
+    },
+    {
+      "source": "/btl/support",
+      "destination": "/btl-support.html"
     }
   ],
   "headers": [
@@ -30,6 +46,13 @@
           "value": "no-store"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/skills/bridget-bituach-leumi/SKILL.md",
+      "destination": "/skills/bridge-it-bituach-leumi/SKILL.md",
+      "permanent": false
     }
   ]
 }
