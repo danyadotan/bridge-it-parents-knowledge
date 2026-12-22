@@ -42,7 +42,7 @@ module.exports = async function handler(req,res) {
  body:JSON.stringify({model:'openai/gpt-5.4-mini',instructions:system(body.topic),input:messages.map(m=>({role:m.role,content:m.content})),store:false,max_output_tokens:1600,max_tool_calls:2,reasoning:{effort:'low'},tools:[{type:'web_search',search_context_size:'low',filters:{allowed_domains:allowed}}],tool_choice:'required'}),
  signal:AbortSignal.timeout(55000)
  });
- if(!response.ok)return res.status(response.status===429?429:503).json({error:response.status===429?'הגענו למגבלת שימוש זמנית. נסו שוב מאוחר יותר.':'שירות האימות והמענה אינו זמין כרגע. לא נציג תשובה שלא נבדקה.'});
+ if(!response.ok){let detail={};try{detail=(await response.json()).error||{};}catch{};const safe=v=>typeof v==='string'&&/^[a-zA-Z0-9_.\[\]-]{1,100}$/.test(v)?v:'';const diagnostic=[response.status,safe(detail.code),safe(detail.type),safe(detail.param)].filter(Boolean).join(' / ');console.warn('rights-chat gateway status',diagnostic);return res.status(response.status===429?429:503).json({error:(response.status===429?'הגענו למגבלת שימוש זמנית. נסו שוב מאוחר יותר.':'שירות האימות והמענה אינו זמין כרגע. לא נציג תשובה שלא נבדקה.')+(process.env.VERCEL_ENV==='preview'?' ['+diagnostic+']':'')});}
  const result=extract(await response.json());
  if(!result.answer||!result.citations.length||identifier.test(result.answer))return res.status(200).json({answer:'לא הצלחתי להפיק תשובה עם מקור מאומת לשאלה כרגע. אין להסיק מכך דבר לגבי הזכאות שלכם. אפשר להתחיל בבירור באתר הרשמי המצורף, או לנסח שאלה קצרה יותר ללא פרטים מזהים.',citations:[],fallback:{url:topics[body.topic].link,title:'נקודת פתיחה לבירור – לא מקור שנבדק כעת'},verified:false});
  return res.status(200).json({...result,verified:true});
