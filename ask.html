@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FBF7F0">
+<title>Bridge-iT | מה מגיע לי?</title>
+<style>
+:root{--paper:#fbf7f0;--ink:#102542;--mint:#a8e6cf;--muted:#56677b;--line:#d7ddd9;--white:#fffefa}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,Arial,sans-serif;margin:0}button,textarea,input{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #247e79;outline-offset:3px}a{color:#135f6a;overflow-wrap:anywhere}header,main,footer{max-width:760px;margin:auto;padding:0 20px}header{display:flex;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:38px;gap:8px}.brand{font-size:21px;font-weight:750;letter-spacing:-.7px}.brand i{display:inline-block;width:13px;height:13px;border-radius:50%;background:#57bd9d;margin-inline-end:7px}.badge{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--muted)}h1{font-size:clamp(36px,7vw,60px);font-weight:760;letter-spacing:-1.8px;line-height:1.12;margin:0 0 14px}h2{font-size:17px;margin:0 0 8px}.intro{color:var(--muted);font-size:19px;max-width:550px;margin:0 0 32px}.topics{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.chip{border:1px solid #b8c7c6;border-radius:30px;background:var(--white);color:var(--ink);padding:9px 15px}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}.panel{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:18px;box-shadow:0 5px 20px #10254208}.label{display:block;font-weight:650;font-size:15px;margin-bottom:8px}textarea{width:100%;border:0;background:transparent;color:var(--ink);outline:none;resize:vertical;min-height:105px;padding:7px 2px;font-size:18px}textarea::placeholder{color:#6a7785}.privacy{font-size:13px;color:var(--muted);margin:10px 0}.consent{display:flex;align-items:flex-start;gap:10px;font-size:14px;margin:15px 0}.consent input{accent-color:#14685e;width:19px;height:19px;flex:none;margin-top:4px}.send{background:var(--ink);color:white;border:0;border-radius:13px;min-height:48px;padding:9px 20px;font-weight:700;width:100%}.send:disabled{opacity:.45;cursor:not-allowed}.status{font-size:15px;color:#9c4533;margin-top:8px}.hidden{display:none!important}.answer{padding:23px;white-space:pre-wrap;overflow-wrap:anywhere}.answer h2{font-size:22px}.answer-body{line-height:1.85}.question{background:#eef3ef;padding:13px;border-radius:12px;white-space:pre-wrap;margin:0 0 12px}.source{font-size:14px;margin-top:12px;padding-top:15px;border-top:1px solid var(--line)}.source ol{padding-inline-start:25px}.source a{display:inline-block}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.action{background:transparent;border:1px solid #bacbc5;color:var(--ink);padding:9px 14px;border-radius:12px;font-size:15px}.action.primary{background:var(--mint);border-color:var(--mint);font-weight:650}footer{font-size:13px;color:var(--muted);padding-top:28px;padding-bottom:32px}footer a{color:inherit}details summary{cursor:pointer}.answer header{display:block;padding:0;margin:0}.number{font-size:12px;margin-inline-start:2px}#done{background:#e5f3e9;border-radius:12px;padding:13px;margin-top:14px}#busy{padding:18px;color:var(--muted);text-align:center}.waiver{margin-top:8px;font-size:13px;color:var(--muted)}.waiver p{margin:6px 0}#notice{font-size:13px;color:var(--muted)}@media(max-width:450px){header{padding-bottom:26px}.panel{padding:15px}.intro{font-size:17px}.chip{font-size:15px;padding:9px 12px}.answer{padding:16px}}@media print{body{background:white;color:#111}header,.intro,.topics,#composer,#busy,#done,.actions,footer,.badge,h1,#topic-label{display:none!important}main{max-width:none;padding:0}.panel{box-shadow:none;border:0;padding:0}.answer{white-space:normal;page-break-inside:auto}.answer-body,.question{white-space:pre-wrap}a{color:#111}#result:not(.hidden){display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="brand" dir="ltr"><i></i>Bridge-iT</div><span class="badge">גרסת בדיקה</span></header>
+<main>
+<h1>מה מגיע לי?</h1>
+<p class="intro">ספרו לנו מה קרה, במילים שלכם. נעזור להבין מה אפשר לבדוק ומה הצעד הבא, עם קישורים למקורות.</p>
+<div id="topic-label"><h2>על מה השאלה שלכם?</h2></div>
+<div class="topics" role="group" aria-labelledby="topic-label">
+<button class="chip" data-topic="btl" aria-pressed="false">ביטוח לאומי</button>
+<button class="chip" data-topic="education" aria-pressed="false">ילדים וחינוך</button>
+<button class="chip" data-topic="welfare" aria-pressed="false">רווחה</button>
+<button class="chip" data-topic="unsure" aria-pressed="true">לא בטוח/ה</button>
+</div>
+<section id="composer" class="panel">
+<form id="form">
+<label class="label" for="question">מה חשוב לכם להבין או לעשות?</label>
+<textarea id="question" dir="auto" maxlength="1800" placeholder="למשל: קיבלתי החלטה מביטוח לאומי ואני לא מבינה מה אפשר לעשות עכשיו…" required></textarea>
+<p class="privacy">אין להזין פרטים מזהים, מספרי זהות, מסמכים או מידע רפואי אישי. השאלה מעובדת באמצעות שירות AI חיצוני.</p>
+<div id="consent-wrap">
+<label class="consent"><input type="checkbox" id="consent" required><span>קראתי והבנתי: זהו כלי מידע והכוונה, לא ייעוץ משפטי או רפואי, ולא קביעת זכאות. אני מסכימ/ה לעיבוד הטקסט לצורך המענה.</span></label>
+<details class="waiver"><summary>תנאי שימוש ופרטיות</summary><p>הכלי עצמאי, אינו גוף ממשלתי ואינו מייצג את ביטוח לאומי. תשובות AI עלולות להיות חסרות או שגויות. יש לוודא תנאים, מועדים והחלטות מול הגוף המוסמך; בפעולה בעלת השלכות מומלץ לפנות לאיש מקצוע. אין כאן ויתור על זכויות מכוח דין.</p><p>הטקסט נשלח ל־Vercel AI Gateway ולספק המודל לצורך המענה. האתר אינו מנהל מאגר היסטוריית שיחות; לספקי התשתית עשויים להיות כללי עיבוד ושמירה משלהם. אין להזין מידע מזהה או מסמכים. טיוטת מייל נפתחת אצלכם בלבד ולא נשלחת אוטומטית.</p></details>
+</div>
+<button class="send" id="send" type="submit">קבלת תשובה</button>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+</form>
+</section>
+<div id="busy" class="hidden" role="status" aria-live="polite">בודקת את השאלה ואת המקורות הרלוונטיים…</div>
+<section id="result" class="hidden" aria-label="תשובה">
+<div class="panel answer">
+<h2>השאלה והתשובה שלכם</h2>
+<div id="asked" class="question" dir="auto"></div>
+<div id="answer" class="answer-body" dir="auto" aria-live="polite"></div>
+<div id="sources" class="source"></div>
+<p id="notice"></p>
+<div id="done"><strong>האם עכשיו ברור מה לעשות?</strong><div class="actions"><button class="action primary" id="yes">כן, זה ברור</button><button class="action" id="clarify">צריך הבהרה ממוקדת</button></div></div>
+<div class="actions" aria-label="שמירה ושיתוף"><button class="action" id="print">הדפסה / PDF</button><button class="action" id="copy">העתקת תשובה</button><button class="action" id="mail">פתיחת טיוטת מייל</button><button class="action" id="reset">שאלה חדשה</button></div>
+<div id="save-status" role="status" aria-live="polite" class="privacy"></div>
+</div>
+</section>
+</main>
+<footer>Bridge-iT by Danya Dotan · <a href="https://dynamicbridge.io/">Dynamic Bridge</a><br>מידע ציבורי, בשפה של אנשים.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let topic='unsure',messages=[],last=null,questionText='',working=false;
+const identifier=/(?:\b\d{9}\b|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|(?:\+972[\s-]?|0)(?:[2-9])\d[\s-]?\d{3}[\s-]?\d{4}|(?:\+972[\s-]?|0)[2-9][\s-]?\d{7})/i;
+const show=(id,on)=>$(id).classList.toggle('hidden',!on);
+function setTopic(value){topic=value;document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===value)));}
+function reset(){messages=[];last=null;questionText='';$('question').value='';$('status').textContent='';$('save-status').textContent='';show('result',false);show('composer',true);$('send').textContent='קבלת תשובה';$('question').placeholder='למשל: קיבלתי החלטה מביטוח לאומי ואני לא מבינה מה אפשר לעשות עכשיו…';$('question').focus();}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{if(working)return;if(messages.length)reset();setTopic(b.dataset.topic);$('question').focus();}));
+function render(data){last=data;$('asked').textContent=questionText;const answer=$('answer');answer.replaceChildren();const sources=$('sources');sources.replaceChildren();let unique=[], known=new Map(), cites=[];
+for(const c of data.citations||[]){if(!known.has(c.url)){known.set(c.url,unique.length+1);unique.push(c);}cites.push({...c,n:known.get(c.url)});}
+const chars=Array.from(data.answer);let at=0;
+for(const c of cites.filter(c=>Number.isInteger(c.end)&&c.end>0&&c.end<=chars.length).sort((a,b)=>a.end-b.end)){if(c.end<at)continue;answer.append(document.createTextNode(chars.slice(at,c.end).join('')));const a=document.createElement('a');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';a.className='number';a.textContent=' ['+c.n+']';answer.append(a);at=c.end;}
+answer.append(document.createTextNode(chars.slice(at).join('')));
+const title=document.createElement('strong');title.textContent=unique.length?'מקורות לתשובה':'נקודת פתיחה לבירור (לא אומתה כעת)';sources.append(title);
+const ol=document.createElement('ol');for(const c of unique.length?unique:data.fallback?[data.fallback]:[]){const li=document.createElement('li');const a=document.createElement('a');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=c.title||c.url;li.append(a);ol.append(li);}sources.append(ol);
+$('notice').textContent='הכוונה כללית בלבד. יש לאמת פרטים מהותיים מול הגוף המוסמך.';
+$('done').replaceChildren();const strong=document.createElement('strong');strong.textContent='האם עכשיו ברור מה לעשות?';$('done').append(strong);const actions=document.createElement('div');actions.className='actions';const yes=document.createElement('button');yes.className='action primary';yes.textContent='כן, זה ברור';yes.onclick=()=>{$('done').textContent='מעולה. התשובה מוכנה לשמירה או להדפסה.';};const more=document.createElement('button');more.className='action';more.textContent='צריך הבהרה ממוקדת';more.disabled=messages.length>=6;more.onclick=()=>{if(messages.length>=6)return;show('composer',true);$('question').placeholder='איזו נקודה בתשובה עדיין לא ברורה?';$('send').textContent='הבהרת התשובה';$('question').focus();};actions.append(yes,more);$('done').append(actions);
+show('result',true);show('composer',false);$('result').scrollIntoView({behavior:'smooth',block:'start'});}
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(working)return;const q=$('question').value.trim();if(!q)return;if(identifier.test(q)){$('status').textContent='נראה שהטקסט כולל פרטים מזהים. הסירו אותם ונסו שוב.';return;}if(!$('consent').checked)return;working=true;$('send').disabled=true;show('busy',true);$('status').textContent='';
+try{const next=[...messages,{role:'user',content:q}];const r=await fetch('/api/rights-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic,consent:true,messages:next})});const data=await r.json();if(!r.ok)throw Error(data.error||'לא ניתן להשלים את המענה.');if(typeof data.answer!=='string')throw Error('לא התקבלה תשובה.');questionText=next.filter(m=>m.role==='user').map(m=>m.content).join('\n\n');messages=[...next,{role:'assistant',content:data.answer.slice(0,4000)}];$('question').value='';render(data);}catch(e){$('status').textContent=e.message||'החיבור נכשל. נסו שוב.';}finally{working=false;$('send').disabled=false;show('busy',false);}});
+$('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit();}});
+function exportText(){return 'Bridge-iT | מה מגיע לי?\n\n'+questionText+'\n\n'+last.answer+'\n\n'+[...new Map((last.citations||[]).map(c=>[c.url,c.title+' — '+c.url])).values()].join('\n')+(last.fallback?'\n'+last.fallback.title+' — '+last.fallback.url:'')+'\n\nמידע כללי בלבד. יש לאמת מול הגורם המוסמך.';}
+$('print').onclick=()=>window.print();$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(exportText());$('save-status').textContent='התשובה הועתקה.';}catch{$('save-status').textContent='ההעתקה לא הצליחה. אפשר להדפיס או לבחור את הטקסט.';}};
+$('mail').onclick=()=>{if(!last)return;location.href='mailto:?subject='+encodeURIComponent('Bridge-iT – סיכום תשובה')+'&body='+encodeURIComponent(exportText());$('save-status').textContent='ייפתח מייל לעריכה במכשיר שלכם. דבר לא נשלח אוטומטית.';};$('reset').onclick=reset;
+</script>
+</body>
+</html>
