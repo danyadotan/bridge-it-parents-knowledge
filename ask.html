@@ -50,6 +50,13 @@
 </div>
 </section>
 </main>
+<dialog id="export-dialog" aria-labelledby="export-title" style="border:1px solid #b8c7c6;border-radius:20px;padding:23px;max-width:min(90vw,480px);color:#102542;background:#fffefa;box-shadow:0 18px 80px #10254244">
+<h2 id="export-title" style="font-size:22px">רגע לפני השמירה או השיתוף</h2>
+<p>התשובה נוצרה באמצעות AI למטרות מידע והכוונה בלבד. היא אינה חוות דעת משפטית או רפואית, אינה אישור זכאות ואינה מסמך רשמי. המידע עשוי להיות חלקי או להשתנות. יש לבדוק את המקורות ואת המועדים מול הגוף המוסמך לפני שמסתמכים עליו.</p>
+<p>בעת שיתוף, אני אחראי/ת לוודא שלא נכללו פרטים מזהים או רגישים שלי או של אחרים. האישור אינו גורע מזכויות לפי דין.</p>
+<label class="consent"><input type="checkbox" id="export-consent"><span>קראתי והבנתי את ההבהרה.</span></label>
+<div class="actions"><button class="action primary" id="export-confirm" disabled>המשך</button><button class="action" id="export-cancel">חזרה לתשובה</button></div>
+</dialog>
 <footer>Bridge-iT by Danya Dotan · <a href="https://dynamicbridge.io/">Dynamic Bridge</a><br>מידע ציבורי, בשפה של אנשים.</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -66,15 +73,20 @@ for(const c of cites.filter(c=>Number.isInteger(c.end)&&c.end>0&&c.end<=chars.le
 answer.append(document.createTextNode(chars.slice(at).join('')));
 const title=document.createElement('strong');title.textContent=unique.length?'מקורות לתשובה':'נקודת פתיחה לבירור (לא אומתה כעת)';sources.append(title);
 const ol=document.createElement('ol');for(const c of unique.length?unique:data.fallback?[data.fallback]:[]){const li=document.createElement('li');const a=document.createElement('a');a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=c.title||c.url;li.append(a);ol.append(li);}sources.append(ol);
-$('notice').textContent='הכוונה כללית בלבד. יש לאמת פרטים מהותיים מול הגוף המוסמך.';
+$('notice').textContent='תשובה שנוצרה באמצעות AI, להכוונה בלבד — לא חוות דעת משפטית או רפואית. יש לאמת פרטים מהותיים מול הגוף המוסמך.';
 $('done').replaceChildren();const strong=document.createElement('strong');strong.textContent='האם עכשיו ברור מה לעשות?';$('done').append(strong);const actions=document.createElement('div');actions.className='actions';const yes=document.createElement('button');yes.className='action primary';yes.textContent='כן, זה ברור';yes.onclick=()=>{$('done').textContent='מעולה. התשובה מוכנה לשמירה או להדפסה.';};const more=document.createElement('button');more.className='action';more.textContent='צריך הבהרה ממוקדת';more.disabled=messages.length>=6;more.onclick=()=>{if(messages.length>=6)return;show('composer',true);$('question').placeholder='איזו נקודה בתשובה עדיין לא ברורה?';$('send').textContent='הבהרת התשובה';$('question').focus();};actions.append(yes,more);$('done').append(actions);
 show('result',true);show('composer',false);$('result').scrollIntoView({behavior:'smooth',block:'start'});}
 $('form').addEventListener('submit',async e=>{e.preventDefault();if(working)return;const q=$('question').value.trim();if(!q)return;if(identifier.test(q)){$('status').textContent='נראה שהטקסט כולל פרטים מזהים. הסירו אותם ונסו שוב.';return;}if(!$('consent').checked)return;working=true;$('send').disabled=true;show('busy',true);$('status').textContent='';
 try{const next=[...messages,{role:'user',content:q}];const r=await fetch('/api/rights-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic,consent:true,messages:next})});const data=await r.json();if(!r.ok)throw Error(data.error||'לא ניתן להשלים את המענה.');if(typeof data.answer!=='string')throw Error('לא התקבלה תשובה.');questionText=next.filter(m=>m.role==='user').map(m=>m.content).join('\n\n');messages=[...next,{role:'assistant',content:data.answer.slice(0,4000)}];$('question').value='';render(data);}catch(e){$('status').textContent=e.message||'החיבור נכשל. נסו שוב.';}finally{working=false;$('send').disabled=false;show('busy',false);}});
 $('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit();}});
-function exportText(){return 'Bridge-iT | מה מגיע לי?\n\n'+questionText+'\n\n'+last.answer+'\n\n'+[...new Map((last.citations||[]).map(c=>[c.url,c.title+' — '+c.url])).values()].join('\n')+(last.fallback?'\n'+last.fallback.title+' — '+last.fallback.url:'')+'\n\nמידע כללי בלבד. יש לאמת מול הגורם המוסמך.';}
-$('print').onclick=()=>window.print();$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(exportText());$('save-status').textContent='התשובה הועתקה.';}catch{$('save-status').textContent='ההעתקה לא הצליחה. אפשר להדפיס או לבחור את הטקסט.';}};
-$('mail').onclick=()=>{if(!last)return;location.href='mailto:?subject='+encodeURIComponent('Bridge-iT – סיכום תשובה')+'&body='+encodeURIComponent(exportText());$('save-status').textContent='ייפתח מייל לעריכה במכשיר שלכם. דבר לא נשלח אוטומטית.';};$('reset').onclick=reset;
+function exportText(){return 'Bridge-iT | מה מגיע לי?\n\n'+questionText+'\n\n'+last.answer+'\n\n'+[...new Map((last.citations||[]).map(c=>[c.url,c.title+' — '+c.url])).values()].join('\n')+(last.fallback?'\n'+last.fallback.title+' — '+last.fallback.url:'')+'\n\nתשובה שנוצרה באמצעות AI למידע והכוונה בלבד, אינה חוות דעת משפטית או רפואית ואינה מסמך רשמי או אישור זכאות. יש לבדוק את המקורות מול הגוף המוסמך.';}
+let pendingExport=null;
+function beforeExport(action){if(!last)return;pendingExport=action;$('export-consent').checked=false;$('export-confirm').disabled=true;$('export-confirm').textContent=action==='print'?'להדפסה / PDF':action==='copy'?'להעתקת התשובה':'לפתיחת טיוטת מייל';$('export-dialog').showModal();}
+$('export-consent').onchange=()=>$('export-confirm').disabled=!$('export-consent').checked;
+$('export-cancel').onclick=()=>{pendingExport=null;$('export-dialog').close();};
+$('export-dialog').addEventListener('cancel',()=>{pendingExport=null;});
+$('export-confirm').onclick=async()=>{if(!$('export-consent').checked||!pendingExport||!last)return;const action=pendingExport;pendingExport=null;$('export-dialog').close();if(action==='print'){window.print();return;}if(action==='copy'){try{await navigator.clipboard.writeText(exportText());$('save-status').textContent='התשובה הועתקה.';}catch{$('save-status').textContent='ההעתקה לא הצליחה. אפשר להדפיס או לבחור את הטקסט.';}return;}location.href='mailto:?subject='+encodeURIComponent('Bridge-iT – סיכום תשובה')+'&body='+encodeURIComponent(exportText());$('save-status').textContent='ייפתח מייל לעריכה במכשיר שלכם. דבר לא נשלח אוטומטית.';};
+$('print').onclick=()=>beforeExport('print');$('copy').onclick=()=>beforeExport('copy');$('mail').onclick=()=>beforeExport('mail');$('reset').onclick=reset;
 </script>
 </body>
 </html>
