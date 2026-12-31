@@ -1,0 +1,54 @@
+name: Execution Hygiene (shadow validation)
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    name: Evidence-based review check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out current candidate
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out pinned classifier
+        uses: actions/checkout@v4
+        with:
+          repository: danyadotan/execution-hygiene-agent
+          ref: df4464a12d79cc42bdf69246287df65abefe8c7f
+          path: .hygiene-classifier
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Package and install classifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hygiene-consumer"
+          cd .hygiene-classifier
+          npm install --ignore-scripts --no-audit --no-fund
+          npm pack --pack-destination "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/hygiene-consumer"
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/execution-hygiene-agent-0.1.0.tgz"
+          cp "$GITHUB_WORKSPACE/tests/execution-hygiene/run.mjs" run.mjs
+      - name: Run local checks and route evidence
+        shell: bash
+        run: node "$RUNNER_TEMP/hygiene-consumer/run.mjs" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/hygiene-receipt.json"
+      - name: Retain review receipt even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: execution-hygiene-receipt
+          path: ${{ runner.temp }}/hygiene-receipt.json
+          if-no-files-found: warn
+          retention-days: 14
