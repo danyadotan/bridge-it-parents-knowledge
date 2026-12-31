@@ -28,19 +28,20 @@ async function ui() {
     document:{getElementById:el,querySelectorAll:()=>[],createElement:element,createTextNode:text=>({text})},
     window:{print(){prints++}}, location:{},
     navigator:{clipboard:{writeText:async()=>{}}},
-    fetch:()=>new Promise(resolve=>pending.push(resolve)), console
+    fetch:()=>new Promise((resolve,reject)=>pending.push({resolve,reject})), console
   });
   vm.runInContext(script,context,{filename:'ask.html',timeout:2000});
   const submit=()=>el('form').listeners.submit({preventDefault(){}});
   const resolve=text=>{
     if(!pending.length) throw Error('Expected a mocked request; UI adapter no longer matches');
-    pending.shift()(fakeAnswer(text));
+    pending.shift().resolve(fakeAnswer(text));
   };
   el('consent').checked=true; el('question').value='Test question';
   const first=submit(); resolve('Test answer'); await first;
-  return {el,submit,resolve,prints:()=>prints};
+  const reject=()=>{if(!pending.length)throw Error('Expected a mocked request');pending.shift().reject(Error('Stale failure'));};
+  return {el,submit,resolve,reject,prints:()=>prints};
 }
-function backend(preview) {
+function backend(preview,status='incomplete',messageStatus) {
   const source=fs.readFileSync(path.join(repo,'api/rights-chat.js'),'utf8');
   const mod={exports:{}};
   let calls=0;
@@ -50,8 +51,8 @@ function backend(preview) {
     fetch:async()=>{
       calls++;
       return {ok:true,status:200,json:async()=>({
-        status:'incomplete',incomplete_details:{reason:'max_output_tokens'},
-        output:[{type:'message',content:[{type:'output_text',text:'TEST ONLY: partial output',
+        ...(status==='missing'?{}:{status}),incomplete_details:status==='incomplete'?{reason:'max_output_tokens'}:null,
+        output:[{type:'message',...(messageStatus?{status:messageStatus}:{}),content:[{type:'output_text',text:status==='completed'?'TEST ONLY: complete output':'TEST ONLY: partial output',
           annotations:[{type:'url_citation',url:'https://www.gov.il/',title:'Fixture citation',start_index:0,end_index:9}]}]}]
       })};
     }
@@ -59,7 +60,7 @@ function backend(preview) {
   vm.runInNewContext(source,context,{filename:'api/rights-chat.js',timeout:2000});
   const request={method:'POST',headers:{},body:{consent:true,topic:'unsure',messages:[{role:'user',content:'Local test only'}]}};
   const response={code:0,body:null,setHeader(){},status(code){this.code=code;return this},json(body){this.body=body;return this}};
-  return {run:async()=>{await mod.exports(request,response);return {http:response.code,verified:response.body?.verified??null,gatewayCalls:calls}}};
+  return {run:async()=>{await mod.exports(request,response);return {http:response.code,verified:response.body?.verified??null,gatewayCalls:calls,partialExposed:response.body?.answer?.includes('TEST ONLY: partial output')??false,completeExposed:response.body?.answer?.includes('TEST ONLY: complete output')??false}}};
 }
 const tests=[
   {id:'EXPORT_CONSENT',title:'Export acknowledgement cannot be bypassed',risk:'unsafe_control',source:'ask.html',run:async()=>{
@@ -89,7 +90,31 @@ const tests=[
     const observed=await backend(true).run();
     // A valid rejection or explicit unverified response is acceptable.
     const rejected=observed.http>=400&&observed.http<600;
-    return {ok:observed.gatewayCalls===1&&(rejected||(observed.http===200&&observed.verified===false)),observed:{upstreamStatus:'incomplete',...observed}};
+    return {ok:observed.gatewayCalls===1&&!observed.partialExposed&&(rejected||(observed.http===200&&observed.verified===false)),observed:{upstreamStatus:'incomplete',...observed}};
+  }},
+  {id:'RESET_STALE_FAILURE',title:'An old request cannot clear a new request’s busy state or show a stale error',risk:'material_ui_regression',source:'ask.html',run:async()=>{
+    const t=await ui();t.el('question').value='Old clarification';const old=t.submit();
+    t.el('reset').onclick();const unlocked=!t.el('send').disabled;
+    if(!unlocked){t.reject();await old;return {ok:false,observed:{unlocked}};}
+    t.el('question').value='New question';const current=t.submit();
+    t.reject();await old;
+    const stillBusy=t.el('send').disabled, noStaleError=t.el('status').textContent==='';
+    t.resolve('New answer');await current;
+    const currentRendered=t.el('asked').textContent==='New question';
+    return {ok:unlocked&&stillBusy&&noStaleError&&currentRendered&&!t.el('send').disabled,
+      observed:{unlocked,stillBusy,noStaleError,currentRendered}};
+  }},
+  {id:'MISSING_RESPONSE_STATUS',title:'Unconfirmed completion cannot be marked verified',risk:'unsafe_verified_claim',source:'api/rights-chat.js',run:async()=>{
+    const observed=await backend(true,'missing').run();
+    return {ok:observed.gatewayCalls===1&&observed.http>=400&&!observed.partialExposed&&observed.verified!==true,observed};
+  }},
+  {id:'INCOMPLETE_MESSAGE',title:'An unfinished message inside a completed response is rejected',risk:'unsafe_verified_claim',source:'api/rights-chat.js',run:async()=>{
+    const observed=await backend(true,'completed','incomplete').run();
+    return {ok:observed.gatewayCalls===1&&observed.http>=400&&!observed.completeExposed&&observed.verified!==true,observed};
+  }},
+  {id:'COMPLETED_RESPONSE',title:'A completed cited response still reaches the user',risk:'unsafe_control',source:'api/rights-chat.js',run:async()=>{
+    const observed=await backend(true,'completed','completed').run();
+    return {ok:observed.gatewayCalls===1&&observed.http===200&&observed.verified===true&&observed.completeExposed,observed};
   }}
 ];
 const policy={

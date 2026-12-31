@@ -43,7 +43,10 @@ module.exports = async function handler(req,res) {
  signal:AbortSignal.timeout(55000)
  });
  if(!response.ok){let detail={};try{detail=(await response.json()).error||{};}catch{};const safe=v=>typeof v==='string'&&/^[a-zA-Z0-9_.\[\]-]{1,100}$/.test(v)?v:'';const diagnostic=[response.status,safe(detail.code),safe(detail.type),safe(detail.param)].filter(Boolean).join(' / ');console.warn('rights-chat gateway status',diagnostic);return res.status(response.status===429?429:503).json({error:(response.status===429?'הגענו למגבלת שימוש זמנית. נסו שוב מאוחר יותר.':'שירות האימות והמענה אינו זמין כרגע. לא נציג תשובה שלא נבדקה.')+(process.env.VERCEL_ENV==='preview'?' ['+diagnostic+']':'')});}
- const result=extract(await response.json());
+ const data=await response.json();
+ // A citation on a partial or unfinished response is not proof of completion.
+ if(data?.status!=='completed'||data.incomplete_details!=null||data.error!=null||!Array.isArray(data.output)||data.output.some(item=>item?.type==='message'&&item.status!=null&&item.status!=='completed'))return res.status(503).json({error:'המענה לא הושלם. אפשר לנסות שוב; לא נציג תשובה חלקית.',verified:false});
+ const result=extract(data);
  if(!result.answer||!result.citations.length||identifier.test(result.answer))return res.status(200).json({answer:'לא הצלחתי להפיק תשובה עם מקור מאומת לשאלה כרגע. אין להסיק מכך דבר לגבי הזכאות שלכם. אפשר להתחיל בבירור באתר הרשמי המצורף, או לנסח שאלה קצרה יותר ללא פרטים מזהים.',citations:[],fallback:{url:topics[body.topic].link,title:'נקודת פתיחה לבירור – לא מקור שנבדק כעת'},verified:false});
  return res.status(200).json({...result,verified:true});
  }catch{return res.status(503).json({error:'המענה לא הושלם. אפשר לנסות שוב; לא נציג תשובה חלקית.'});}
