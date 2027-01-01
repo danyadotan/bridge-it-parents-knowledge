@@ -3,57 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Bridget: Israeli Child Rights</title>
+<title>Privacy Policy — Bridge-iT: Family Rights Kit</title>
 <style>
-  body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;max-width:760px;margin:0 auto;padding:40px 20px;line-height:1.6;color:#1a1a1a}
-  h1{font-size:1.7rem;margin-bottom:.2rem} h2{font-size:1.15rem;margin-top:2rem}
-  .meta{color:#666;font-size:.9rem} .he{direction:rtl;text-align:right;border-top:1px solid #ddd;margin-top:3rem;padding-top:1rem}
-  a{color:#1a5fb4}
-  a:focus-visible{outline:3px solid #1a5fb4;outline-offset:2px;border-radius:3px}
-  .skip{position:absolute;left:-9999px;top:0;background:#1a1a1a;color:#fff;padding:10px 14px;z-index:100}
-  .skip:focus{left:12px;top:12px}
-  nav{margin-bottom:1.5rem;font-size:.95rem}
+ body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;max-width:760px;margin:0 auto;padding:36px 20px;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.7rem;margin-bottom:.25rem;line-height:1.2}h2{font-size:1.15rem;margin-top:1.75rem}.meta{color:#555;font-size:.9rem}.he{direction:rtl;text-align:right;border-top:1px solid #ddd;margin-top:3rem;padding-top:1rem}
+ a{color:#1a5fb4}a:focus-visible{outline:3px solid #1a5fb4;outline-offset:2px;border-radius:3px}.skip{position:absolute;left:-9999px;top:0;background:#1a1a1a;color:#fff;padding:10px 14px;z-index:100}.skip:focus{left:12px;top:12px}nav{margin-bottom:1.5rem;font-size:.95rem}.draft{background:#fff7dc;border:1px solid #b78320;padding:12px 15px;border-radius:6px;margin-bottom:24px;color:#513505}.draft p{margin:0}code{overflow-wrap:anywhere}ul{padding-inline-start:1.5rem}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Site"><a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/accessibility.html" lang="he">הצהרת נגישות</a></nav>
+<nav aria-label="Site and language"><a href="/">Home</a> · <a href="/terms.html">Terms</a> · <a href="/accessibility.html" lang="he">הצהרת נגישות</a> · <a href="#main">English</a> · <a href="#hebrew" lang="he">עברית</a></nav>
 <main id="main">
 <h1>Privacy Policy</h1>
-<p class="meta">Bridget: Israeli Child Rights (package <code>bridget-il-child-rights</code>)<br>
-Developer: Danya Dotan, Bridge-iT × כזו אני, Tel Aviv, Israel<br>
-Effective date: November 25, 2026</p>
+<p class="meta"><strong>Bridge-iT: Family Rights Kit</strong> (Bridget: Israeli Child Rights; package <code>bridget-il-child-rights</code>)<br>
+Developer: Danya Dotan (Bridge-iT × כזו אני), Israel<br>
+Effective date: January 1, 2027</p>
 
-<h2>1. What Bridget is</h2>
-<p>Bridget is a plugin for Claude that helps parents in Israel with special-education committees, missing records, postponement requests, appeals and related child-rights procedures. It contains instructions (a skill) and a small read-only connector (MCP server) at <code>https://bridge-it-parents-knowledge.vercel.app/mcp</code>. Bridget has no database, account system, cookies, analytics or tracking.</p>
+<h2>1. Scope and intended audience</h2>
+<p>Family Rights Kit is a Hebrew-first informational tool for parents, adult caregivers and families navigating Israeli public services and child-rights procedures, including special education, National Insurance, welfare and health-service administration. It is not intended for direct use by children under 13. It provides procedural information and draft messages, not legal, medical or other professional advice.</p>
+<p>The plugin contains a skill and a read-only remote connector (MCP) at <code>https://bridge-it-parents-knowledge.vercel.app/mcp</code>. This policy applies to the Family Rights Kit connector and its documentation site, including use through ChatGPT or Claude. Your AI platform has its own privacy policy and settings. The separate experimental web chat at <a href="/ask.html">ask.html</a> is not this MCP connector. If enabled and used with consent, it sends question text to Vercel AI Gateway and the model provider (see its on-page notice); do not provide identifiable or sensitive content.</p>
 
-<h2>2. What the connector receives</h2>
-<p>When Claude calls a Bridget tool, the connector receives only the tool name and its short arguments: a procedure topic (for example "appeal"), a template name, and optionally a city name. It does not receive your conversation, your documents or your child's details. The connector does not log, store, sell or share these arguments; it answers from fixed reference content and keeps nothing after the response.</p>
-<p>The connector is hosted on Vercel. Like any web host, Vercel may record standard technical request data (such as IP address and time of request) for security and operation, under <a href="https://vercel.com/legal/privacy-policy">Vercel's Privacy Policy</a>. Bridge-iT does not use this data to identify users.</p>
+<h2>2. What the connector receives and why</h2>
+<p>When the AI platform invokes a tool, the remote connector receives an MCP request containing the tool name, protocol information and its specified arguments. The tools are designed for the following purposes:</p>
+<ul>
+ <li><strong>get_official_sources:</strong> a procedure topic selected from a fixed list, to return reference links and a generic relevant office.</li>
+ <li><strong>get_message_template:</strong> a template identifier selected from a fixed list, to return a message with placeholders.</li>
+ <li><strong>get_action_framework:</strong> no user arguments; returns the general response structure.</li>
+</ul>
+<p>The connector is not designed to receive full chat transcripts, uploaded documents, names of children, ID numbers, diagnoses, addresses, medical files, or other identifying or sensitive details. Do not provide such information to the connector. The connector has no free-text or city argument: it validates the fixed identifiers and rejects unexpected fields or invalid values without echoing those tool arguments. An invalid request may still reach the hosting infrastructure before rejection. When a municipality is essential, use only its public official name in the host platform’s public-source lookup, not in MCP arguments.</p>
+<p>The AI platform may use non-identifying context, such as an age band or general family circumstance, to explain which procedure to check. That context is not an intended argument of the connector. Use the minimum information needed and prefer placeholders in draft messages.</p>
 
-<h2>3. Who processes your conversations</h2>
-<p>Your conversations take place inside Claude and are processed by Anthropic under <a href="https://www.anthropic.com/legal/privacy">Anthropic's Privacy Policy</a> and your Claude account settings. When Bridget checks official sources, Claude may run web searches or open public government and nonprofit pages; those requests are made by Claude, not by Bridge-iT.</p>
+<h2>3. How the connector processes information</h2>
+<p>The connector responds using fixed reference content and message templates. The application code has no user database, account system, request-content logging or persistent storage of tool arguments, and does not make outbound requests to government agencies or other services. The connector does not submit forms, send messages, contact authorities, retrieve private records or take actions on your behalf. Its tools are read-only.</p>
+<p>The connector does not intentionally retain or use the tool arguments for advertising, profiling, sale or model training. The connector returns the tool result to the AI platform that invoked it. Hosting and platform processing are described below.</p>
 
-<h2>4. Information about children</h2>
-<p>Bridget does not need your child's ID number, full name, address or medical records to help you. We recommend sharing only what the question requires. Remove identifying details from documents before uploading them where you can.</p>
+<h2>4. Hosting and other services</h2>
+<p>The connector and documentation website are hosted on Vercel. Hosting and security infrastructure may process or retain standard technical request information, such as IP addresses, request timestamps and HTTP metadata. See <a href="https://vercel.com/legal/privacy-policy">Vercel's Privacy Policy</a>. The absence of application-level storage is not a guarantee that no infrastructure-level records exist.</p>
+<p>When the AI platform uses web search or opens an official source, or when you follow a link to a public authority, that request is handled by the relevant platform or website and is subject to its own privacy policy. The Family Rights Kit connector itself returns reference links rather than sending requests to those websites. Review the privacy policy of any external site before entering personal information there.</p>
 
-<h2>5. Data retention</h2>
-<p>Bridge-iT retains no personal data from your use of the plugin. Retention of your conversations is governed by Anthropic and your Claude settings.</p>
+<h2>5. ChatGPT, Claude and conversation data</h2>
+<p>When used through ChatGPT (or another supported OpenAI host), your conversations, uploads and tool responses are processed by OpenAI under its <a href="https://openai.com/policies/privacy-policy/">Privacy Policy</a>, applicable terms and your account/workspace settings. Data retention, memory and whether eligible content may be used for model improvement are determined by OpenAI's policies and your settings, not by Bridge-iT. See <a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">Data controls in ChatGPT</a> and <a href="https://help.openai.com/en/articles/11487775-connectors-in-chatgpt">Apps in ChatGPT</a>.</p>
+<p>If you use Bridget in Claude, your conversations and files are instead processed by Anthropic under <a href="https://www.anthropic.com/legal/privacy">Anthropic's Privacy Policy</a> and the settings for that service. Neither platform's conversation storage or data-control settings are managed by Bridge-iT.</p>
 
-<h2>6. Changes</h2>
-<p>If a future version processes more data than described here, we will update this policy before that version is released and change the effective date above.</p>
+<h2>6. Information about children and data minimization</h2>
+<p>Use this tool as a parent or caregiver. Do not provide a child's name, identity number, full date of birth, contact details, precise location, school records, medical records or diagnosis reports to the connector. Avoid uploading identifiable documents to the AI conversation; use anonymized summaries, age bands and placeholders instead. The connector does not require identification documents or medical records to provide general guidance.</p>
+<p>Family Rights Kit is not a records-management system or a channel for submitting medical or educational information to authorities.</p>
 
-<h2>7. Contact</h2>
-<p>Questions about this policy: <a href="mailto:danya@dynamicbridge.io">danya@dynamicbridge.io</a></p>
+<h2>7. Retention, controls and privacy requests</h2>
+<p>The connector's application code has no persistent store for tool inputs, so there is no connector-side user history to retrieve or erase. Infrastructure records, if any, are handled according to the hosting provider's practices and applicable settings. Chat history, files, memory and platform data are managed through the AI platform's own controls. You may stop using or disconnect the connector through the host's available controls.</p>
+<p>If you contact the developer for support, the email or message and any information you choose to include are received separately from the connector and used to respond to your request. Please do not include children's personal or medical information. You may contact the developer with questions or requests about the information handled by Bridge-iT; use the platform's privacy controls for information it holds.</p>
 
-<div class="he" lang="he" dir="rtl">
+<h2>8. Changes and contact</h2>
+<p>Any material change to the connector's data handling should be reflected in this policy before that change is released. For privacy questions or requests, contact Danya Dotan at <a href="mailto:danya@dynamicbridge.io">danya@dynamicbridge.io</a>.</p>
+
+<div class="he" lang="he" dir="rtl" id="hebrew">
 <h1>מדיניות פרטיות</h1>
-<p>Bridget היא תוסף ל-Claude שכולל הנחיות ומחבר (MCP) קטן לקריאה בלבד. אין לו מסד נתונים, חשבונות, עוגיות או מעקב.</p>
-<p>המחבר מקבל רק את שם הכלי ופרמטרים קצרים (נושא ההליך, סוג התבנית ולעתים שם עיר), ולא את השיחה, המסמכים או פרטי הילד. הפרמטרים אינם נרשמים ואינם נשמרים. האירוח ב-Vercel עשוי לתעד נתוני גישה טכניים סטנדרטיים (כמו כתובת IP ושעה) לצורכי אבטחה.</p>
-<p><strong>Bridge-iT אינה אוספת, שומרת, מוכרת או משתפת מידע אישי</strong> באמצעות התוסף.</p>
-<p>השיחות מתנהלות בתוך Claude ומעובדות על ידי Anthropic לפי <a href="https://www.anthropic.com/legal/privacy">מדיניות הפרטיות של Anthropic</a> והגדרות החשבון שלכם. כשהתוסף בודק מקורות רשמיים, Claude הוא שמבצע את החיפוש.</p>
-<p>אין צורך במספר תעודת זהות, שם מלא, כתובת או מסמכים רפואיים של הילד. מומלץ לשתף רק את מה שנדרש לשאלה, ולהשחיר פרטים מזהים במסמכים לפני העלאה.</p>
-<p>שאלות: <a href="mailto:danya@dynamicbridge.io">danya@dynamicbridge.io</a></p>
+<p class="meta"><strong>Bridge-iT: Family Rights Kit</strong> (Bridget: Israeli Child Rights; חבילה <code dir="ltr">bridget-il-child-rights</code>)<br>
+מפתחת: דניה דותן (Bridge-iT × כזו אני), ישראל<br>
+תאריך כניסה לתוקף: 1 בינואר 2027</p>
+<h2>1. תחולת המדיניות וקהל היעד</h2>
+<p>הכלי מיועד להורים, למטפלים בוגרים ולמשפחות שמבקשים להתמצא בזכויות ובשירותים ציבוריים בישראל, ובהם חינוך מיוחד, ביטוח לאומי, רווחה ותהליכים מנהליים בשירותי הבריאות. הוא אינו מיועד לשימוש ישיר של ילדים מתחת לגיל 13. הכלי מספק מידע כללי ונוסחי פנייה, ולא ייעוץ משפטי, רפואי או מקצועי.</p>
+<p>התוסף כולל סקיל ומחבר מרוחק לקריאה בלבד (MCP), בכתובת <code dir="ltr">https://bridge-it-parents-knowledge.vercel.app/mcp</code>. מדיניות זו חלה על המחבר ועל אתר התיעוד, לרבות שימוש דרך ChatGPT או Claude. לפלטפורמת ה-AI מדיניות פרטיות והגדרות משלה. הצ׳אט הניסיוני הנפרד ב<a href="/ask.html">ask.html</a> אינו מחבר ה-MCP הזה. אם הוא מופעל ומשתמשים בו בהסכמה, טקסט השאלה נשלח ל-Vercel AI Gateway ולספק המודל (ראו הודעת הפרטיות בעמוד); אין למסור בו מידע מזהה או רגיש.</p>
+
+<h2>2. מה המחבר מקבל ולשם מה</h2>
+<p>כאשר פלטפורמת ה-AI מפעילה כלי, המחבר מקבל בקשת MCP המכילה את שם הכלי, נתוני הפרוטוקול ואת הפרמטרים המוגדרים שלו. הכלים מיועדים למטרות הבאות:</p>
+<ul>
+ <li><strong dir="ltr">get_official_sources:</strong> נושא הליך מתוך רשימה קבועה, כדי לקבל קישורים והכוונה לסוג הגורם המטפל.</li>
+ <li><strong dir="ltr">get_message_template:</strong> מזהה תבנית מתוך רשימה קבועה, כדי לקבל נוסח הודעה עם מקומות למילוי.</li>
+ <li><strong dir="ltr">get_action_framework:</strong> ללא פרמטרי משתמש; מחזיר מבנה כללי לתשובה.</li>
+</ul>
+<p>המחבר אינו מיועד לקבלת תמלילי שיחות, מסמכים, שמות ילדים, מספרי זהות, אבחנות, כתובות, תיקים רפואיים או פרטים מזהים ורגישים אחרים. אין למסור פרטים אלה למחבר. אין בו פרמטר טקסט חופשי או עיר: המחבר מאמת מזהים קבועים ודוחה שדות בלתי צפויים וערכים לא תקינים בלי להחזיר אותם בתשובת הכלי. בקשה לא תקינה עדיין עשויה להגיע לתשתית האירוח לפני דחייתה. כאשר שם הרשות חיוני, יש להשתמש רק בשמה הרשמי והציבורי בחיפוש מקורות ציבוריים בפלטפורמה המארחת, ולא בפרמטרים של MCP.</p>
+<p>פלטפורמת ה-AI יכולה להיעזר בהקשר שאינו מזהה, כגון טווח גיל או נסיבות משפחתיות כלליות, לצורך הכוונה. מידע זה אינו פרמטר מיועד של המחבר. יש לשתף רק את המינימום הנדרש ולהעדיף מקומות למילוי בנוסחי הודעות.</p>
+
+<h2>3. כיצד המידע מעובד במחבר</h2>
+<p>המחבר עונה באמצעות תוכן ותבניות קבועים. בקוד היישום אין מסד נתוני משתמשים, מערכת חשבונות, רישום תוכן בקשות או אחסון מתמשך של פרמטרי הכלים. הקוד אינו מבצע בקשות יוצאות לגורמים ממשלתיים או לשירותים אחרים. המחבר אינו מגיש טפסים, שולח הודעות, פונה לרשויות, שולף רשומות פרטיות או מבצע פעולות בשמך; הכלים לקריאה בלבד.</p>
+<p>המחבר אינו שומר במכוון פרמטרים של כלים או משתמש בהם לפרסום, יצירת פרופילים, מכירה או אימון מודלים. תשובת הכלי חוזרת לפלטפורמת ה-AI שהפעילה אותו. עיבוד אצל ספק האירוח והפלטפורמה מתואר להלן.</p>
+
+<h2>4. אירוח ואתרים אחרים</h2>
+<p>המחבר ואתר התיעוד מתארחים ב-Vercel. תשתיות אירוח ואבטחה עשויות לעבד או לשמור מידע טכני סטנדרטי, כגון כתובת IP, מועדי בקשות ונתוני HTTP. ראו <a href="https://vercel.com/legal/privacy-policy">מדיניות הפרטיות של Vercel</a>. היעדר אחסון בקוד היישום אינו מבטיח שאין כלל תיעוד ברמת התשתית.</p>
+<p>כאשר פלטפורמת ה-AI מחפשת ברשת או פותחת מקור רשמי, או כאשר המשתמש פותח קישור לרשות, הבקשה מעובדת בפלטפורמה או באתר הרלוונטי לפי מדיניותם. המחבר עצמו מחזיר קישורים ואינו מבצע בקשות לאתרים אלה. יש לבדוק את מדיניות האתר לפני מסירת פרטים אישיים.</p>
+
+<h2>5. ChatGPT, Claude ונתוני שיחה</h2>
+<p>בשימוש דרך ChatGPT או סביבת OpenAI תומכת אחרת, שיחות, העלאות ותשובות כלים מעובדות על ידי OpenAI בהתאם ל<a href="https://openai.com/policies/privacy-policy/">מדיניות הפרטיות שלה</a>, לתנאים החלים ולהגדרות החשבון או סביבת העבודה. השמירה, הזיכרון והשימוש האפשרי בתוכן לשיפור מודלים תלויים במדיניות OpenAI ובהגדרות המשתמש, ואינם מנוהלים על ידי Bridge-iT. ראו <a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">בקרות נתונים ב-ChatGPT</a> ו<a href="https://help.openai.com/en/articles/11487775-connectors-in-chatgpt">אפליקציות ב-ChatGPT</a>.</p>
+<p>בשימוש ב-Claude, השיחות והקבצים מעובדים על ידי Anthropic בהתאם ל<a href="https://www.anthropic.com/legal/privacy">מדיניות הפרטיות של Anthropic</a> ולהגדרות החשבון. Bridge-iT אינה מנהלת את אחסון השיחות או הגדרות הפרטיות בפלטפורמות אלה.</p>
+
+<h2>6. ילדים ומזעור מידע</h2>
+<p>יש להשתמש בכלי כהורה או כמטפל בוגר. אין למסור למחבר שם ילד, מספר זהות, תאריך לידה מלא, פרטי קשר, מיקום מדויק, רשומות בית ספר, תיקים רפואיים או דוחות אבחון. מומלץ להימנע גם מהעלאת מסמכים מזהים לשיחה בפלטפורמת ה-AI; במקום זאת להשתמש בסיכום אנונימי, בטווח גיל ובמקומות למילוי. לצורך מידע כללי אין צורך בתעודת זהות או בתיק רפואי.</p>
+<p>הכלי אינו מערכת לניהול רשומות ואינו ערוץ להעברת מידע רפואי או חינוכי לרשויות.</p>
+
+<h2>7. שמירה, שליטה ובקשות פרטיות</h2>
+<p>בקוד המחבר אין אחסון מתמשך של קלטי הכלים, ולכן אין היסטוריית משתמש במחבר עצמו שניתן לשלוף או למחוק. תיעוד תשתית, ככל שקיים, כפוף למדיניות ולהגדרות של ספק האירוח. היסטוריית השיחה, הקבצים, הזיכרון ונתוני הפלטפורמה מנוהלים בבקרות הפלטפורמה. ניתן להפסיק להשתמש במחבר או לנתק אותו באמצעות הבקרות הזמינות בסביבה.</p>
+<p>פנייה לתמיכה בדוא"ל או בהודעה נמסרת למפתחת בנפרד מהמחבר ומשמשת למענה לפנייה. אין לכלול בה מידע אישי או רפואי של ילדים. ניתן לפנות למפתחת בשאלות או בבקשות בנוגע למידע שמטופל על ידי Bridge-iT; עבור מידע שמוחזק בפלטפורמת ה-AI, יש להשתמש בבקרות הפרטיות שלה.</p>
+
+<h2>8. שינויים ויצירת קשר</h2>
+<p>שינוי מהותי באופן טיפול המחבר במידע ישוקף במדיניות זו לפני שחרורו. לשאלות או לבקשות פרטיות: דניה דותן, <a dir="ltr" href="mailto:danya@dynamicbridge.io">danya@dynamicbridge.io</a>.</p>
 </div>
 </main>
 </body>

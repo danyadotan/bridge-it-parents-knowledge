@@ -4,7 +4,7 @@ Open-source, non-commercial agent skills by Bridge-iT (https://www.dynamicbridge
 
 - Author & Brands: Danya Dotan | Bridge-iT (https://www.dynamicbridge.io) | כזו אני (https://kazoani.com)
 - Contact: +972.54.22.99.000
-- Privacy: No personal or medical data is collected or stored.
+- Privacy: The read-only MCP connector accepts only fixed identifiers or no arguments. Do not send personal or medical data, city names or free text. No application-level request-content logging or persistent input storage; host and infrastructure processing are separate. See privacy policy.
 - License: CC BY-NC 4.0 (Non-Commercial, Attribution to Bridge-iT / כזו אני required).
 - Disclaimer: General informational guidance only. Does not constitute legal, medical, or therapeutic advice. Use at your own responsibility.
 
@@ -20,3 +20,4 @@ Open-source, non-commercial agent skills by Bridge-iT (https://www.dynamicbridge
 - Terms: https://bridge-it-parents-knowledge.vercel.app/terms.html
 - Accessibility statement: https://bridge-it-parents-knowledge.vercel.app/accessibility.html
 - Support: danya@dynamicbridge.io
+

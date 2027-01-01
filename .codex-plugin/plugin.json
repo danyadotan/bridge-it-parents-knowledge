@@ -1,9 +1,9 @@
 {
   "name": "bridget-il-child-rights",
   "version": "1.0.4",
-  "description": "A Hebrew-language workflow for parents in Israel navigating special-education committees (ועדת זכאות ואפיון), missing records, postponement requests, appeals, and related child-rights procedures. Bridget checks current official sources, separates national rules from local practice, identifies one practical next step, and drafts a concise message in Hebrew. It includes a read-only connector that returns official source links and Hebrew message templates; it receives no conversation content and stores nothing. General information, not legal advice.",
+  "description": "A Hebrew-language workflow for parents in Israel navigating special-education committees (ועדת זכאות ואפיון), missing records, postponement requests, appeals, and related child-rights procedures. Bridget checks current official sources, separates national rules from local practice, identifies one practical next step, and drafts a concise message in Hebrew. It includes a read-only connector that returns official source links and Hebrew message templates; it accepts only fixed non-identifying tool arguments and has no application-level request-content logging or persistent input storage. General information, not legal advice.",
   "author": {
-    "name": "Danya Dotan, Bridge-iT",
+    "name": "Danya Dotan",
     "email": "danya@dynamicbridge.io",
     "url": "https://www.dynamicbridge.io"
   },
@@ -22,8 +22,8 @@
   "interface": {
     "displayName": "Bridget: Israeli Child Rights",
     "shortDescription": "Hebrew special-ed navigator",
-    "longDescription": "A Hebrew-language workflow for parents in Israel navigating special-education committees (ועדת זכאות ואפיון), missing records, postponement requests, appeals, and related child-rights procedures. Bridget checks current official sources, separates national rules from local practice, identifies one practical next step, and drafts a concise message in Hebrew. It includes a read-only connector that returns official source links and Hebrew message templates; it receives no conversation content and stores nothing. General information, not legal advice.",
-    "developerName": "Danya Dotan, Bridge-iT",
+    "longDescription": "A Hebrew-language workflow for parents in Israel navigating special-education committees (ועדת זכאות ואפיון), missing records, postponement requests, appeals, and related child-rights procedures. Bridget checks current official sources, separates national rules from local practice, identifies one practical next step, and drafts a concise message in Hebrew. It includes a read-only connector that returns official source links and Hebrew message templates; it accepts only fixed non-identifying tool arguments and has no application-level request-content logging or persistent input storage. General information, not legal advice.",
+    "developerName": "Danya Dotan",
     "category": "Education & Research",
     "capabilities": [],
     "websiteURL": "https://bridge-it-parents-knowledge.vercel.app/",
