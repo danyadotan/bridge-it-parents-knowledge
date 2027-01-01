@@ -1,6 +1,6 @@
 # Bridget: Israeli Child Rights
 
-A Hebrew-language workflow for parents in Israel navigating special-education committees (ועדת זכאות ואפיון), missing records, postponement requests, appeals, and related child-rights procedures. Bridget checks current official sources, separates national rules from local practice, identifies one practical next step, and drafts a concise message in Hebrew. It includes a read-only connector that returns official source links and Hebrew message templates; it receives no conversation content and stores nothing. General information, not legal advice.
+A Hebrew-language workflow for parents in Israel navigating special-education committees (ועדת זכאות ואפיון), missing records, postponement requests, appeals, and related child-rights procedures. Bridget checks current official sources, separates national rules from local practice, identifies one practical next step, and drafts a concise message in Hebrew. It includes a read-only connector that returns official source links and Hebrew message templates; it accepts only fixed non-identifying tool arguments and has no application-level request-content logging or persistent user data store. General information, not legal advice.
 
 By Danya Dotan — Bridge-iT × כזו אני.
 
@@ -12,8 +12,8 @@ Open-source, non-commercial AI agent skills for navigating official Israeli chil
 
 ## 🔒 Privacy First | פרטיות לפני הכל
 
-- **No personal or medical data is collected, requested, or stored.**
-- הכלי אינו מבקש, אינו אוסף ואינו שומר מידע אישי או רפואי של הורים או ילדים. הוא מסדר מידע ציבורי רשמי ועדכני בלבד (כל זכות, משרד החינוך, gov.il ורשויות מקומיות).
+- **Do not send personal or medical data.** The connector accepts only fixed identifiers or an empty argument object; invalid or extra arguments are rejected without echoing them.
+- אין למסור מידע אישי או רפואי של הורים או ילדים. המחבר מקבל רק מזהים קבועים, ללא שדה טקסט חופשי, ואינו שומר קלט בקוד היישום. ספק האירוח עשוי לעבד מידע טכני.
 
 ---
 
@@ -25,18 +25,18 @@ For AI agents & crawlers, see [`llms.txt`](./llms.txt).
 
 ---
 
-## 🔌 Claude Plugin & Connector | תוסף ומחבר ל-Claude
+## 🔌 Claude Plugin & MCP Connector | תוסף ומחבר MCP
 
 This repo is also the **Bridget** Claude plugin (`.claude-plugin/plugin.json`, `skills/`, `.mcp.json`).
 
 - **Connector (remote MCP, read-only, no auth):** `https://bridge-it-parents-knowledge.vercel.app/mcp`
 - **Tools:** `get_official_sources`, `get_message_template`, `get_action_framework`
-- **Source:** [`api/mcp.js`](./api/mcp.js) — stateless, no logging, no storage, no outbound calls
+- **Source:** [`api/mcp.js`](./api/mcp.js) — stateless; no application-level request-content logging, persistent input storage or outbound calls
 - **Docs:** [bridge-it-parents-knowledge.vercel.app/#connector](https://bridge-it-parents-knowledge.vercel.app/#connector)
 
 ## 🛡️ Privacy Policy
 
-The connector receives only tool names and short arguments (topic, template name, optional city) — never conversations, documents or a child's details — and does not log or store them. Full policy: [privacy.html](https://bridge-it-parents-knowledge.vercel.app/privacy.html) · Terms: [terms.html](https://bridge-it-parents-knowledge.vercel.app/terms.html) · Accessibility: [accessibility.html](https://bridge-it-parents-knowledge.vercel.app/accessibility.html)
+The connector accepts only a fixed procedure topic, a fixed template identifier, or no arguments. No city or free-text field is supported. Never send conversations, documents or personal details. Rejected inputs can reach the hosting infrastructure before validation; application code does not log request content or store inputs. Hosting and AI platforms have their own data handling policies. The connector may be used through Claude or supported ChatGPT custom MCP environments. Full policy: [privacy.html](https://bridge-it-parents-knowledge.vercel.app/privacy.html) · Terms: [terms.html](https://bridge-it-parents-knowledge.vercel.app/terms.html) · Accessibility: [accessibility.html](https://bridge-it-parents-knowledge.vercel.app/accessibility.html)
 
 ## 🆘 Support
 

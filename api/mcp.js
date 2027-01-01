@@ -2,7 +2,7 @@
 // Implements MCP Streamable HTTP (JSON responses) with plain JSON-RPC 2.0.
 // No request content is logged or stored. No outbound network calls.
 
-const SERVER_INFO = { name: "bridget-il-child-rights", title: "Bridget: Israeli Child Rights", version: "0.2.0" };
+const SERVER_INFO = { name: "bridget-il-child-rights", title: "Bridget: Israeli Child Rights", version: "0.2.1" };
 const SUPPORTED_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
 const KOL_ZCHUT_SEARCH = (q) => "https://www.kolzchut.org.il/he/Special:Search?search=" + encodeURIComponent(q);
@@ -101,7 +101,6 @@ const TOOLS = [
       type: "object",
       properties: {
         topic: { type: "string", enum: Object.keys(TOPICS), description: "The procedure the parent is dealing with." },
-        city: { type: "string", description: "Optional city or local authority name, used only to phrase the local-office hint. Not stored." },
       },
       required: ["topic"],
       additionalProperties: false,
@@ -135,19 +134,25 @@ function textResult(obj) {
   return { content: [{ type: "text", text: JSON.stringify(obj, null, 2) }], structuredContent: obj };
 }
 
-function callTool(name, args) {
-  args = args || {};
+// Validate independently of client-side JSON Schema. Never reflect rejected inputs.
+const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const toolError = (message) => ({ isError: true, content: [{ type: "text", text: message }] });
+const validArgs = (args, keys) => isRecord(args) && Object.keys(args).length === keys.length && keys.every((key) => Object.hasOwn(args, key));
+const validEnum = (value, choices) => typeof value === "string" && Object.hasOwn(choices, value);
+
+function callTool(name, args = {}) {
   if (name === "get_official_sources") {
+    if (!validArgs(args, ["topic"]) || !validEnum(args.topic, TOPICS)) {
+      return toolError("Invalid arguments. Supply only a supported topic identifier. Do not send a city, free text or personal data; refresh the tool schema if needed.");
+    }
     const t = TOPICS[args.topic];
-    if (!t) return { isError: true, content: [{ type: "text", text: "Unknown topic. Use one of: " + Object.keys(TOPICS).join(", ") }] };
-    const city = typeof args.city === "string" && args.city.trim() ? args.city.trim().slice(0, 60) : null;
     return textResult({
       topic: t.label,
       verify_in_this_order: [
         { name: "כל זכות", url: KOL_ZCHUT_SEARCH(t.search), use: "זכויות, לוחות זמנים וחריגים בניסוח מובנה." },
         ...t.sources,
       ],
-      local_office: city ? t.local + " — " + city + " (לאתר את פרטי הקשר באתר הרשות)" : t.local,
+      local_office: t.local,
       rules: [
         "Verify deadlines, phone numbers and form links on the sources before stating them.",
         "Distinguish binding law (חוק החינוך המיוחד) from local practice.",
@@ -155,11 +160,14 @@ function callTool(name, args) {
     });
   }
   if (name === "get_message_template") {
+    if (!validArgs(args, ["template"]) || !validEnum(args.template, TEMPLATES)) {
+      return toolError("Invalid arguments. Supply only a supported template identifier. Do not send personal data or filled-in placeholders.");
+    }
     const t = TEMPLATES[args.template];
-    if (!t) return { isError: true, content: [{ type: "text", text: "Unknown template. Use one of: " + Object.keys(TEMPLATES).join(", ") }] };
     return textResult(t);
   }
   if (name === "get_action_framework") {
+    if (!validArgs(args, [])) return toolError("Invalid arguments. This tool accepts no arguments.");
     return textResult({
       sections: ACTION_FRAMEWORK,
       closing_line: "מידע כללי להתמצאות בלבד, לא ייעוץ משפטי.",
@@ -185,7 +193,7 @@ function handle(msg) {
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
         instructions:
-          "Read-only helper for Israeli parents navigating special-education committees and child-rights procedures. Call get_official_sources before answering, verify details there, then answer in the get_action_framework structure. General information, not legal advice.",
+          "Read-only helper for Israeli parents navigating special-education committees and child-rights procedures. Call get_official_sources before answering, verify details there, then answer in the get_action_framework structure. Use only the listed enum arguments; never send identifying data or free text. General information, not legal advice.",
       });
     }
     case "ping":
@@ -193,9 +201,12 @@ function handle(msg) {
     case "tools/list":
       return ok({ tools: TOOLS });
     case "tools/call": {
-      const p = msg.params || {};
+      const p = msg.params;
+      if (!isRecord(p) || typeof p.name !== "string" || Object.keys(p).some((key) => !["name", "arguments", "_meta"].includes(key))) {
+        return err(-32602, "Invalid tool call parameters");
+      }
       const r = callTool(p.name, p.arguments);
-      return r ? ok(r) : err(-32602, "Unknown tool: " + p.name);
+      return r ? ok(r) : err(-32602, "Unknown tool");
     }
     default:
       if (msg.method.startsWith("notifications/")) return null;
